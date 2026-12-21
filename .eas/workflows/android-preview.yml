@@ -1,0 +1,15 @@
+name: Android Preview APK
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_android_preview:
+    runs-on: linux-latest
+    steps:
+      - uses: eas/checkout@v1
+      - uses: eas/install_node_modules@v1
+      - uses: eas/build_android_project@v1
+        with:
+          profile: preview
+          
